@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Planeje os horários dos cochilos e da última refeição no esquema de sono Everyman 2.">
+  <title>Ritmo — planejador Everyman 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Ritmo, início">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>ritmo<span class="brand-dot">.</span></span>
+      </a>
+      <span class="protocol-tag"><span class="status-dot"></span> SEU CICLO · EVERYMAN 2</span>
+    </header>
+
+    <section class="intro" id="inicio" aria-labelledby="page-title">
+      <p class="eyebrow">SEU DIA, NO SEU RITMO</p>
+      <h1 id="page-title">Um plano claro<br>para <span>cada despertar.</span></h1>
+      <p class="intro-copy">Informe quando acordou. A gente organiza seus cochilos e a última refeição, sem complicar.</p>
+    </section>
+
+    <section class="wake-card" aria-labelledby="wake-heading">
+      <div class="wake-icon" aria-hidden="true">☀</div>
+      <div class="wake-text">
+        <label id="wake-heading" for="wake-time">Que horas você acordou?</label>
+        <span>Seu horário de despertar define o restante do plano.</span>
+      </div>
+      <div class="time-field">
+        <input id="wake-time" type="time" value="02:00" aria-label="Horário em que acordou">
+        <span class="clock-icon" aria-hidden="true">◷</span>
+      </div>
+    </section>
+
+    <section class="schedule-section" aria-labelledby="schedule-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SEU CRONOGRAMA</p>
+          <h2 id="schedule-title">O que vem a seguir</h2>
+        </div>
+        <span class="day-label" id="day-label">A PARTIR DO DESPERTAR</span>
+      </div>
+
+      <div class="timeline" id="schedule" aria-live="polite" aria-atomic="true">
+        <article class="schedule-card nap-card" data-item="nap1">
+          <div class="item-icon nap-icon" aria-hidden="true"><span>◒</span></div>
+          <div class="item-content">
+            <div class="item-title-line"><h3>Cochilo 1</h3><span class="item-type">POWER NAP</span></div>
+            <p class="item-note">3h30–5h após acordar <span class="rule-dot">·</span> entre 6h e 9h</p>
+          </div>
+          <div class="item-time"><strong class="result-time">—</strong><span class="result-day"></span></div>
+        </article>
+
+        <article class="schedule-card nap-card" data-item="nap2">
+          <div class="item-icon nap-icon second-nap-icon" aria-hidden="true"><span>◒</span></div>
+          <div class="item-content">
+            <div class="item-title-line"><h3>Cochilo 2</h3><span class="item-type">POWER NAP</span></div>
+            <p class="item-note">10h30–11h30 após acordar <span class="rule-dot">·</span> até 16h</p>
+          </div>
+          <div class="item-time"><strong class="result-time">—</strong><span class="result-day"></span></div>
+        </article>
+
+        <article class="schedule-card meal-card" data-item="meal">
+          <div class="item-icon meal-icon" aria-hidden="true">⌁</div>
+          <div class="item-content">
+            <div class="item-title-line"><h3>Última refeição</h3><span class="item-type">ENCERRAR O DIA</span></div>
+            <p class="item-note">15h–16h após acordar</p>
+          </div>
+          <div class="item-time"><strong class="result-time">—</strong><span class="result-day"></span></div>
+        </article>
+      </div>
+      <p class="schedule-footnote"><span aria-hidden="true">✳</span> Os horários são estimativas baseadas no seu despertar e nas janelas do Everyman 2.</p>
+    </section>
+
+    <aside class="info-note">
+      <span class="info-icon" aria-hidden="true">i</span>
+      <p>Este planejador é apenas informativo e não substitui orientação médica. Mudanças no padrão de sono podem afetar sua saúde; converse com um profissional antes de adotá-las.</p>
+    </aside>
+
+    <footer><span>FEITO PARA ACOMPANHAR SEU RITMO</span><span>EVERYMAN 2 <span class="footer-star">✳</span></span></footer>
+  </main>
+</body>
+</html>
