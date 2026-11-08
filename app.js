@@ -30,22 +30,31 @@ function findWindow(start, end, windowStart, windowEnd, wakeMinutes) {
   return null;
 }
 
+function mealForClockTime(totalMinutes) {
+  const minuteOfDay = ((totalMinutes % MINUTES_IN_DAY) + MINUTES_IN_DAY) % MINUTES_IN_DAY;
+  if (minuteOfDay < 11 * 60) return 'Banana + Whey';
+  if (minuteOfDay < 15 * 60) return 'Arroz + Frango/Atum';
+  if (minuteOfDay < 17 * 60) return 'Banana + Whey';
+  return 'Arroz + Frango/Atum';
+}
+
 function setResult(key, range, wakeMinutes) {
   const card = document.querySelector(`[data-item="${key}"]`);
   const time = card.querySelector('.result-time');
   const day = card.querySelector('.result-day');
-  const note = card.querySelector('.item-note');
   card.classList.remove('unavailable');
   day.textContent = '';
   if (!range) {
     card.classList.add('unavailable');
     time.textContent = 'Sem horário';
     day.textContent = 'fora das janelas definidas';
-    note.setAttribute('data-original', note.getAttribute('data-original') || note.textContent);
     return;
   }
   time.textContent = `${formatClock(range.start)} – ${formatClock(range.end)}`;
   day.textContent = dayLabel(range.start, wakeMinutes);
+  if (key.startsWith('meal')) {
+    card.querySelector('h3').textContent = mealForClockTime(range.start);
+  }
 }
 
 function updateSchedule() {
@@ -67,15 +76,16 @@ function updateSchedule() {
     16 * 60,
     wakeMinutes,
   );
-  const lastMeal = {
-    start: wakeMinutes + 15 * 60,
-    end: wakeMinutes + 16 * 60,
+  const mealOffsets = [0, 5, 10, 15];
+  const meals = mealOffsets.map((offset) => ({
+    start: wakeMinutes + offset * 60,
+    end: wakeMinutes + (offset + 1) * 60,
     wakeMinutes,
-  };
+  }));
 
   setResult('nap1', firstNap, wakeMinutes);
   setResult('nap2', secondNap, wakeMinutes);
-  setResult('meal', lastMeal, wakeMinutes);
+  meals.forEach((meal, index) => setResult(`meal${index + 1}`, meal, wakeMinutes));
   document.querySelector('#day-label').textContent = `DESPERTAR ÀS ${wakeInput.value}`;
 }
 
