@@ -57,6 +57,36 @@ function setResult(key, range, wakeMinutes) {
   }
 }
 
+function sortScheduleByTime(wakeMinutes) {
+  const timeline = document.querySelector('#schedule');
+  const cards = Array.from(timeline.querySelectorAll('.schedule-card'));
+
+  cards.forEach((card) => {
+    const rangeText = card.querySelector('.result-time').textContent;
+    const match = rangeText.match(/^(\d{2}):(\d{2})/);
+
+    if (!match) {
+      card.dataset.sortTime = String(Number.MAX_SAFE_INTEGER);
+      return;
+    }
+
+    const clockMinutes = Number(match[1]) * 60 + Number(match[2]);
+    let sortMinutes = wakeMinutes + ((clockMinutes - (wakeMinutes % MINUTES_IN_DAY) + MINUTES_IN_DAY) % MINUTES_IN_DAY);
+
+    const dayText = card.querySelector('.result-day').textContent;
+    const dayMatch = dayText.match(/DIA \+(\d+)/);
+    if (dayMatch) {
+      sortMinutes += Number(dayMatch[1]) * MINUTES_IN_DAY;
+    }
+
+    card.dataset.sortTime = String(sortMinutes);
+  });
+
+  cards
+    .sort((a, b) => Number(a.dataset.sortTime) - Number(b.dataset.sortTime))
+    .forEach((card) => timeline.appendChild(card));
+}
+
 function updateSchedule() {
   if (!wakeInput.value) return;
   const [hours, minutes] = wakeInput.value.split(':').map(Number);
@@ -76,6 +106,11 @@ function updateSchedule() {
     16 * 60,
     wakeMinutes,
   );
+  const caffeine = {
+    start: wakeMinutes + 1.5 * 60,
+    end: wakeMinutes + 2 * 60,
+    wakeMinutes,
+  };
   const mealOffsets = [0, 5, 10, 15];
   const meals = mealOffsets.map((offset) => ({
     start: wakeMinutes + offset * 60,
@@ -85,7 +120,9 @@ function updateSchedule() {
 
   setResult('nap1', firstNap, wakeMinutes);
   setResult('nap2', secondNap, wakeMinutes);
+  setResult('caffeine', caffeine, wakeMinutes);
   meals.forEach((meal, index) => setResult(`meal${index + 1}`, meal, wakeMinutes));
+  sortScheduleByTime(wakeMinutes);
   document.querySelector('#day-label').textContent = `DESPERTAR ÀS ${wakeInput.value}`;
 }
 
